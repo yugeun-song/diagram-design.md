@@ -10,7 +10,7 @@ Diagrams as code for [vmfault.dev](https://vmfault.dev) posts and slide decks. E
 | [canvas](forms/canvas/) | JSON | free figures on coordinates: a structure and the memory it points into, bit fields shifted and masked, bitmap words, structures with field boxes |
 | [text-table](forms/text-table/) | JSON | terms, comparisons and checklists: short prose in rows and columns |
 
-Each folder holds `prompt.md` (how to write the source, for a person or a model), `example.*` and `mockup.png` (light left, dark right).
+Each folder holds `prompt.md` (how to write the source, for a person or a model), `example.json` and `mockup.png` (light left, dark right).
 
 ## Form
 
@@ -29,10 +29,10 @@ Colors are not part of the form. Each comes from a role variable of the active t
 | Role | Variable | light |
 |---|---|---|
 | frame | `--code-bg`, `--code-border` | `#f6f8fa`, `#d0d7de` |
-| strokes, labels, `accent` nodes | `--diagram-ink` | `#1a1a1a` |
-| regions, participants, nodes, untoned link cells, text-table headers | `--diagram-area` | `#b3e4cd` |
-| gaps, padding (memory-layout `"fill": "gap"`), `muted` nodes, text-table cells | `--diagram-gap` | `#eef0f3` |
-| tones (memory-layout `tone`, `title`, `spans`, `code`; struct-chain `tones`, `code`); red also for untoned markers, `alt` frames and `danger` nodes | `--diagram-red`, `--diagram-orange`, `--diagram-yellow`, `--diagram-green`, `--diagram-blue`, `--diagram-indigo`, `--diagram-purple` | `#c42551`, `#fd7e14`, `#7e6b03`, `#12b886`, `#1971c2`, `#4c6ef5`, `#7950f2` |
+| strokes, labels | `--diagram-ink` | `#1a1a1a` |
+| regions, fields, untoned link cells, canvas area fills, text-table headers | `--diagram-area` | `#b3e4cd` |
+| gaps, padding (`"fill": "gap"`), text-table cells | `--diagram-gap` | `#eef0f3` |
+| tones (memory-layout `tone`, `title`, `spans`, `code`; struct-chain `tones`, `code`; canvas `tone`); red also for untoned markers | `--diagram-red`, `--diagram-orange`, `--diagram-yellow`, `--diagram-green`, `--diagram-blue`, `--diagram-indigo`, `--diagram-purple` | `#c42551`, `#fd7e14`, `#7e6b03`, `#12b886`, `#1971c2`, `#4c6ef5`, `#7950f2` |
 | struct-chain link cells of a toned `link`, memory-layout regions with a tone `fill`, memory-table fields with a tone | `--diagram-red-wash`, `--diagram-orange-wash`, `--diagram-yellow-wash`, `--diagram-green-wash`, `--diagram-blue-wash`, `--diagram-indigo-wash`, `--diagram-purple-wash` | `#ffd8d7`, `#fddbc8`, `#ebe4c2`, `#c8eddb`, `#cfe6ff`, `#d8e3ff`, `#e1dfff` |
 | headers, padding labels, region and field notes, `⋮` | `--text-secondary` | `#4a4a4a` |
 
@@ -68,3 +68,7 @@ Node 26 runs `dg.ts` as is; only the checks under Test need `npm install`. A JSO
 ## Test
 
 `npm test` runs the tests (the `tokens.json` drift test only with the blog checked out next to this repo), `npm run typecheck` checks `dg.ts`, `src/` and `test/` in strict mode, and `npm run lint` runs ESLint and Prettier; `npm run format` applies them. The blog's `npm run typecheck` covers `src/` too. `.github/workflows/test.yml`, run by hand, repeats these checks on Linux, Windows and macOS and starts the headless browser on each.
+
+## License
+
+[LICENSE](LICENSE) (0BSD). Third-party attributions are in [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
